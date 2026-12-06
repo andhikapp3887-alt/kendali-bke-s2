@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f172a" />
-  <title>Pusat Kendali BKE - S2P</title>
+  <title>BKE - S2P Mobile App</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -14,9 +14,7 @@
       padding-bottom: 92px;
       -webkit-tap-highlight-color: transparent;
     }
-    .zona-ibu-jari {
-      min-height: 48px;
-    }
+    .zona-ibu-jari { min-height: 48px; }
   </style>
 </head>
 <body class="max-w-md mx-auto min-h-screen flex flex-col justify-between relative border-x border-slate-800">
@@ -24,185 +22,147 @@
   <!-- TAJUK STATUS ATAS -->
   <header class="sticky top-0 z-30 bg-slate-900/95 backdrop-blur border-b border-slate-800 px-4 py-3 flex items-center justify-between">
     <div>
-      <h1 class="text-base font-bold tracking-tight text-white">KENDALI EKSEKUTIF BKE-S2P</h1>
+      <h1 class="text-base font-bold tracking-tight text-white">WEBAPP BKE - S2P</h1>
       <p class="text-xs text-slate-400">Otoritas: <span class="text-amber-400 font-semibold">Elit Global</span></p>
     </div>
     <div class="flex items-center gap-2">
       <span id="indikatorJaringan" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
         Daring
       </span>
-      <button onclick="bukaModalPengaturan()" class="p-2 rounded-lg bg-slate-800 text-slate-300 active:bg-slate-700" title="Tautan API">
+      <button onclick="bukaModalPengaturan()" class="p-2 rounded-lg bg-slate-800 text-slate-300 active:bg-slate-700" title="Pengaturan Tautan">
         ⚙️
       </button>
     </div>
   </header>
 
-  <!-- KONTEN UTAMA -->
-  <main class="p-4 space-y-4 flex-1">
+  <!-- LAYAR BERANDA: KISI IKON MENU UTAMA -->
+  <main class="p-4 space-y-5 flex-1">
 
-    <!-- ANTREAN SINKRONISASI LURING (MUNCUL JIKA ADA DATA TERTUNDA) -->
-    <section id="kotakAntreanLuring" class="hidden bg-amber-950/60 border border-amber-500/40 rounded-xl p-3 flex items-center justify-between">
-      <div>
-        <p class="text-xs font-bold text-amber-300">Antrean Luring Tertunda</p>
-        <p id="jumlahAntreanTeks" class="text-[11px] text-amber-200/80">0 perintah menunggu sinyal</p>
+    <section id="layarBeranda" class="space-y-4">
+      <div class="px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Menu Utama Aplikasi</h2>
       </div>
-      <button onclick="sinkronkanAntreanLuring()" class="px-3 py-2 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold active:scale-95">
-        Sinkronkan
-      </button>
-    </section>
 
-    <!-- KARTU KEPUTUSAN ZERO-NOISE: PEMINDAI DRIVE AMAN -->
-    <section id="layarPemindai" class="bg-slate-900 border border-slate-800 rounded-2xl p-4 shadow-lg space-y-3">
-      <div class="flex items-center justify-between">
-        <span class="text-xs font-bold uppercase tracking-wider text-cyan-400">Kartu Keputusan • Audit Drive</span>
-        <span class="text-[11px] text-slate-400">Istana Raja Terisolasi</span>
-      </div>
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Masukkan <strong>ID Folder Google Drive</strong> di luar Folder Raja untuk memindai dan merekap berkas secara bertahap.
-      </p>
-      <input
-        type="text"
-        id="inputIdFolder"
-        placeholder="Tempel ID Folder Target di sini..."
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
-      />
-      <button
-        onclick="eksekusiDenganVerifikasi('JALANKAN_SCAN_FOLDER')"
-        class="w-full zona-ibu-jari rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-sm shadow-md active:scale-[0.98] transition"
-      >
-        Pindai Satu Folder Sekarang
-      </button>
-    </section>
+      <!-- KISI IKON APLIKASI (RAMAH IBU JARI) -->
+      <div class="grid grid-cols-2 gap-3">
+        <!-- IKON MENU: SCANING BOX -->
+        <button
+          onclick="eksekusiScaningBox()"
+          class="bg-slate-900 border border-cyan-500/40 hover:border-cyan-400 rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-3 shadow-lg active:scale-95 transition"
+        >
+          <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/30 flex items-center justify-center text-cyan-300">
+            <!-- Ikon Kotak Pemindai SVG -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-sm font-bold text-white">Scaning Box</span>
+            <span class="block text-[11px] text-slate-400 mt-0.5">Sortir G1 → G3 / G4</span>
+          </div>
+        </button>
 
-    <!-- DAFTAR KARTU KENDALI MULTI-BOT -->
-    <section id="layarDaftarBot" class="space-y-3">
-      <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Status Pasukan Bot</h2>
-        <button onclick="muatDataDariServer()" class="text-xs text-cyan-400 font-semibold active:opacity-70">
-          Segarkan Data
+        <!-- IKON MENU: STATUS PASUKAN BOT -->
+        <button
+          onclick="pindahTab('bot')"
+          class="bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col items-center justify-center text-center gap-3 shadow-lg active:scale-95 transition"
+        >
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-300">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-sm font-bold text-white">Kendali Bot</span>
+            <span class="block text-[11px] text-slate-400 mt-0.5">Aktif / Jeda Sistem</span>
+          </div>
         </button>
       </div>
-      <div id="wadahKartuBot" class="space-y-3">
-        <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 text-center text-xs text-slate-400">
-          Menghubungkan ke Pusat Data...
-        </div>
+
+      <!-- KARTU HASIL EKSEKUSI TERAKHIR -->
+      <div id="kartuHasilTerakhir" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-1">
+        <span class="text-[11px] font-bold uppercase text-cyan-400">Hasil Terakhir Scaning Box</span>
+        <p id="teksHasilTerakhir" class="text-xs text-slate-200"></p>
       </div>
     </section>
 
-    <!-- LOG PERGERAKAN BOT (RINGKAS ZERO-NOISE) -->
-    <section id="layarLogBot" class="hidden space-y-3">
+    <!-- LAYAR DAFTAR BOT -->
+    <section id="layarBot" class="hidden space-y-3">
       <div class="flex items-center justify-between px-1">
-        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catatan Pergerakan Terkini</h2>
-        <span class="text-[11px] text-slate-500">20 Aktivitas Terakhir</span>
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Daftar Pasukan Bot</h2>
+        <button onclick="muatDataDariServer()" class="text-xs text-cyan-400 font-semibold">Segarkan</button>
+      </div>
+      <div id="wadahKartuBot" class="space-y-3"></div>
+    </section>
+
+    <!-- LAYAR LOG PERGERAKAN -->
+    <section id="layarLog" class="hidden space-y-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Catatan Pergerakan Bot</h2>
+        <span class="text-[11px] text-slate-500">20 Terakhir</span>
       </div>
       <div id="wadahLogBot" class="space-y-2"></div>
     </section>
 
   </main>
 
-  <!-- BILAH NAVIGASI ZONA IBU JARI (BAWAH LAYAR) -->
+  <!-- BILAH NAVIGASI BAWAH (ZONA IBU JARI) -->
   <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto z-40 bg-slate-900/95 backdrop-blur border-t border-slate-800 px-3 py-2 grid grid-cols-3 gap-2">
-    <button onclick="pindahTab('kendali')" id="tabKendali" class="zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex flex-col items-center justify-center text-xs font-bold">
-      <span>Kendali Bot</span>
+    <button onclick="pindahTab('beranda')" id="tabBeranda" class="zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-bold">
+      Beranda
     </button>
-    <button onclick="pindahTab('log')" id="tabLog" class="zona-ibu-jari rounded-xl bg-slate-800/70 text-slate-400 flex flex-col items-center justify-center text-xs font-semibold">
-      <span>Catatan Log</span>
+    <button onclick="pindahTab('bot')" id="tabBot" class="zona-ibu-jari rounded-xl bg-slate-800/70 text-slate-400 text-xs font-semibold">
+      Pasukan Bot
     </button>
-    <button onclick="muatDataDariServer()" class="zona-ibu-jari rounded-xl bg-emerald-600 text-white flex flex-col items-center justify-center text-xs font-bold active:scale-95">
-      <span>Sinkronkan</span>
+    <button onclick="pindahTab('log')" id="tabLog" class="zona-ibu-jari rounded-xl bg-slate-800/70 text-slate-400 text-xs font-semibold">
+      Catatan Log
     </button>
   </nav>
 
-  <!-- MODAL PENGATURAN TAUTAN WEB APP APPS SCRIPT -->
+  <!-- MODAL PENGATURAN URL WEB APP -->
   <div id="modalPengaturan" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-end justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 w-full max-w-md rounded-2xl p-5 space-y-4">
-      <h3 class="text-sm font-bold text-white">Konfigurasi Titik Akses (API)</h3>
-      <p class="text-xs text-slate-400">Tempel tautan penerapan Aplikasi Web dari Google Apps Script Anda.</p>
-      <input
-        type="url"
-        id="inputUrlWebApp"
-        placeholder="https://script.google.com/macros/s/.../exec"
-        class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-cyan-400"
-      />
-      <div class="grid grid-cols-2 gap-2 pt-1">
-        <button onclick="tutupModalPengaturan()" class="zona-ibu-jari rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
-          Batal
-        </button>
-        <button onclick="simpanUrlWebApp()" class="zona-ibu-jari rounded-xl bg-cyan-500 text-slate-950 text-xs font-bold">
-          Simpan Tautan
-        </button>
+      <h3 class="text-sm font-bold text-white">Tautan Web App Apps Script</h3>
+      <input type="url" id="inputUrlWebApp" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-3 text-xs text-white focus:outline-none focus:border-cyan-400" />
+      <div class="grid grid-cols-2 gap-2">
+        <button onclick="tutupModalPengaturan()" class="zona-ibu-jari rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Batal</button>
+        <button onclick="simpanUrlWebApp()" class="zona-ibu-jari rounded-xl bg-cyan-500 text-slate-950 text-xs font-bold">Simpan</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL OTORISASI KEAMANAN ELIT GLOBAL (ZERO TRUST) -->
+  <!-- MODAL VERIFIKASI PIN ELIT GLOBAL -->
   <div id="modalKeamanan" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-sm flex items-end justify-center p-4">
     <div class="bg-slate-900 border border-amber-500/40 w-full max-w-md rounded-2xl p-5 space-y-4">
       <div class="flex items-center justify-between">
-        <span class="text-xs font-bold uppercase text-amber-400">Protokol Tanpa Kepercayaan</span>
-        <span class="text-xs text-slate-400">Elit Global</span>
+        <span class="text-xs font-bold uppercase text-amber-400">Otorisasi Elit Global</span>
+        <span class="text-xs text-slate-400">Tanpa Kepercayaan</span>
       </div>
-      <p id="deskripsiAksiKeamanan" class="text-xs text-slate-200">
-        Verifikasi identitas diperlukan untuk mengeksekusi perintah sistem.
-      </p>
-      <input
-        type="password"
-        inputmode="numeric"
-        maxlength="6"
-        id="inputPinElit"
-        placeholder="Masukkan 6 Digit PIN Otorisasi"
-        class="w-full text-center tracking-[0.5em] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base font-bold text-amber-300 focus:outline-none focus:border-amber-400"
-      />
+      <p id="deskripsiAksiKeamanan" class="text-xs text-slate-200"></p>
+      <input type="password" inputmode="numeric" maxlength="6" id="inputPinElit" placeholder="PIN 6 Digit" class="w-full text-center tracking-[0.5em] bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-base font-bold text-amber-300 focus:outline-none focus:border-amber-400" />
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="tutupModalKeamanan()" class="zona-ibu-jari rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">
-          Batalkan
-        </button>
-        <button onclick="konfirmasiPerintahTertunda()" class="zona-ibu-jari rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">
-          Setujui & Eksekusi
-        </button>
+        <button onclick="tutupModalKeamanan()" class="zona-ibu-jari rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">Batal</button>
+        <button onclick="konfirmasiPerintahTertunda()" class="zona-ibu-jari rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Eksekusi</button>
       </div>
     </div>
   </div>
 
-  <!-- NOTIFIKASI RINGKAS -->
+  <!-- NOTIFIKASI -->
   <div id="pemberitahuan" class="hidden fixed top-16 left-4 right-4 max-w-md mx-auto z-50 px-4 py-3 rounded-xl text-xs font-semibold shadow-xl border"></div>
 
   <script>
-    const ID_FOLDER_RAJA = '16mSbewKdo_vQxae3FdcpO_djYujARHM3';
     const KUNCI_URL_API = 'BKE_S2P_URL_WEBAPP';
-    const KUNCI_CACHE_DATA = 'BKE_S2P_CACHE_DATA';
-    const KUNCI_ANTREAN_LURING = 'BKE_S2P_ANTREAN_LURING';
-    const PIN_DEFAULT_ELIT = '202699'; // Ubah PIN sesuai kebutuhan Anda
-
+    const PIN_DEFAULT_ELIT = '202699';
     let perintahTertunda = null;
 
-    // Inisialisasi Awal
     window.addEventListener('DOMContentLoaded', () => {
-      perbaruiStatusJaringan();
-      window.addEventListener('online', perbaruiStatusJaringan);
-      window.addEventListener('offline', perbaruiStatusJaringan);
-
       const urlTersimpan = localStorage.getItem(KUNCI_URL_API);
-      if (!urlTersimpan) {
-        bukaModalPengaturan();
-      } else {
+      if (!urlTersimpan) bukaModalPengaturan();
+      else {
         document.getElementById('inputUrlWebApp').value = urlTersimpan;
         muatDataDariServer();
       }
-      perbaruiTampilanAntrean();
     });
-
-    function perbaruiStatusJaringan() {
-      const el = document.getElementById('indikatorJaringan');
-      if (navigator.onLine) {
-        el.textContent = 'Daring';
-        el.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
-        sinkronkanAntreanLuring();
-      } else {
-        el.textContent = 'Luring';
-        el.className = 'px-2.5 py-1 rounded-full text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/30';
-      }
-    }
 
     function tampilkanPesan(teks, jenis = 'sukses') {
       const box = document.getElementById('pemberitahuan');
@@ -214,152 +174,47 @@
       setTimeout(() => box.classList.add('hidden'), 3500);
     }
 
-    // Navigasi Zona Ibu Jari
-    function pindahTab(namaTab) {
-      const layarPemindai = document.getElementById('layarPemindai');
-      const layarDaftarBot = document.getElementById('layarDaftarBot');
-      const layarLogBot = document.getElementById('layarLogBot');
-      const tabKendali = document.getElementById('tabKendali');
-      const tabLog = document.getElementById('tabLog');
+    function pindahTab(tab) {
+      ['layarBeranda', 'layarBot', 'layarLog'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['tabBeranda', 'tabBot', 'tabLog'].forEach(id => {
+        document.getElementById(id).className = 'zona-ibu-jari rounded-xl bg-slate-800/70 text-slate-400 text-xs font-semibold';
+      });
 
-      if (namaTab === 'kendali') {
-        layarPemindai.classList.remove('hidden');
-        layarDaftarBot.classList.remove('hidden');
-        layarLogBot.classList.add('hidden');
-        tabKendali.className = 'zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex flex-col items-center justify-center text-xs font-bold';
-        tabLog.className = 'zona-ibu-jari rounded-xl bg-slate-800/70 text-slate-400 flex flex-col items-center justify-center text-xs font-semibold';
+      if (tab === 'beranda') {
+        document.getElementById('layarBeranda').classList.remove('hidden');
+        document.getElementById('tabBeranda').className = 'zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-bold';
+      } else if (tab === 'bot') {
+        document.getElementById('layarBot').classList.remove('hidden');
+        document.getElementById('tabBot').className = 'zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-bold';
+        muatDataDariServer();
       } else {
-        layarPemindai.classList.add('hidden');
-        layarDaftarBot.classList.add('hidden');
-        layarLogBot.classList.remove('hidden');
-        tabLog.className = 'zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 flex flex-col items-center justify-center text-xs font-bold';
-        tabKendali.className = 'zona-ibu-jari rounded-xl bg-slate-800/70 text-slate-400 flex flex-col items-center justify-center text-xs font-semibold';
+        document.getElementById('layarLog').classList.remove('hidden');
+        document.getElementById('tabLog').className = 'zona-ibu-jari rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 text-xs font-bold';
+        muatDataDariServer();
       }
     }
 
-    // Pengaturan Tautan Web App
-    function bukaModalPengaturan() {
-      document.getElementById('modalPengaturan').classList.remove('hidden');
-    }
-    function tutupModalPengaturan() {
-      document.getElementById('modalPengaturan').classList.add('hidden');
-    }
+    function bukaModalPengaturan() { document.getElementById('modalPengaturan').classList.remove('hidden'); }
+    function tutupModalPengaturan() { document.getElementById('modalPengaturan').classList.add('hidden'); }
     function simpanUrlWebApp() {
       const url = document.getElementById('inputUrlWebApp').value.trim();
-      if (!url.startsWith('https://script.google.com/')) {
-        tampilkanPesan('Tautan tidak valid. Harus diawali https://script.google.com/', 'galat');
-        return;
-      }
+      if (!url.startsWith('https://script.google.com/')) return tampilkanPesan('Tautan harus diawali https://script.google.com/', 'galat');
       localStorage.setItem(KUNCI_URL_API, url);
       tutupModalPengaturan();
-      tampilkanPesan('Tautan titik akses berhasil disimpan.');
+      tampilkanPesan('Tautan tersimpan.');
       muatDataDariServer();
     }
 
-    // Muat Data Status Bot & Log
-    async function muatDataDariServer() {
-      const urlApi = localStorage.getItem(KUNCI_URL_API);
-      if (!urlApi) return;
-
-      if (!navigator.onLine) {
-        const cache = JSON.parse(localStorage.getItem(KUNCI_CACHE_DATA) || 'null');
-        if (cache) renderTampilan(cache);
-        tampilkanPesan('Mode luring aktif. Menampilkan data tersimpan.', 'galat');
-        return;
-      }
-
-      try {
-        const respon = await fetch(urlApi);
-        const hasil = await respon.json();
-        if (hasil.status === 'OK') {
-          localStorage.setItem(KUNCI_CACHE_DATA, JSON.stringify(hasil));
-          renderTampilan(hasil);
-          tampilkanPesan('Data terbaru berhasil disinkronkan.');
-        }
-      } catch (err) {
-        const cache = JSON.parse(localStorage.getItem(KUNCI_CACHE_DATA) || 'null');
-        if (cache) renderTampilan(cache);
-        tampilkanPesan('Gagal terhubung ke server. Periksa izin deployment Web App.', 'galat');
-      }
+    function eksekusiScaningBox() {
+      perintahTertunda = { perintah: 'JALANKAN_SCANING_BOX' };
+      document.getElementById('deskripsiAksiKeamanan').textContent = 'Jalankan Bot Scaning Box (Sortir file Config!G1 berdasarkan kemiripan G2 ke G3 / G4)?';
+      document.getElementById('inputPinElit').value = '';
+      document.getElementById('modalKeamanan').classList.remove('hidden');
     }
 
-    function renderTampilan(data) {
-      const wadahBot = document.getElementById('wadahKartuBot');
-      wadahBot.innerHTML = '';
-
-      (data.daftarBot || []).forEach(bot => {
-        const aktif = String(bot.status).toUpperCase() === 'AKTIF';
-        const statusTujuan = aktif ? 'JEDA' : 'AKTIF';
-        const warnaBadge = aktif
-          ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30'
-          : 'bg-rose-500/20 text-rose-300 border-rose-500/30';
-        const teksTombol = aktif ? 'Jeda Bot' : 'Aktifkan Bot';
-        const warnaTombol = aktif
-          ? 'bg-slate-800 text-rose-300 border border-rose-500/30'
-          : 'bg-emerald-500 text-slate-950 font-bold';
-
-        wadahBot.innerHTML += `
-          <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[11px] font-semibold text-slate-400">Tingkat ${bot.otoritas} • Pemicu ${bot.pemicu}</span>
-                <h3 class="text-sm font-bold text-white mt-0.5">${bot.nama}</h3>
-              </div>
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold border ${warnaBadge}">
-                ${bot.status}
-              </span>
-            </div>
-            <p class="text-xs text-slate-400">${bot.keterangan || 'Siap menjalankan tugas operasional.'}</p>
-            <button
-              onclick="eksekusiDenganVerifikasi('UBAH_STATUS_BOT', '${bot.kode}', '${statusTujuan}')"
-              class="w-full zona-ibu-jari rounded-xl text-xs font-semibold active:scale-[0.98] transition ${warnaTombol}"
-            >
-              ${teksTombol}
-            </button>
-          </div>
-        `;
-      });
-
-      const wadahLog = document.getElementById('wadahLogBot');
-      wadahLog.innerHTML = '';
-      (data.logTerbaru || []).forEach(log => {
-        const berhasil = log.status === 'BERHASIL';
-        const warnaStatus = berhasil ? 'text-emerald-400' : 'text-amber-400';
-        wadahLog.innerHTML += `
-          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 space-y-1">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-bold text-cyan-300">${log.bot}</span>
-              <span class="text-slate-500">${log.waktu}</span>
-            </div>
-            <p class="text-xs text-slate-200">${log.pesan}</p>
-            <div class="flex items-center justify-between text-[11px] pt-1">
-              <span class="text-slate-400">Aksi: ${log.aksi}</span>
-              <span class="font-bold ${warnaStatus}">${log.status}</span>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    // Gerbang Keamanan Elit Global (Zero Trust)
-    function eksekusiDenganVerifikasi(jenisPerintah, kodeBot = '', statusBaru = '') {
-      if (jenisPerintah === 'JALANKAN_SCAN_FOLDER') {
-        const idFolder = document.getElementById('inputIdFolder').value.trim();
-        if (!idFolder) {
-          tampilkanPesan('Isi ID Folder target terlebih dahulu.', 'galat');
-          return;
-        }
-        if (idFolder === ID_FOLDER_RAJA) {
-          tampilkanPesan('DITOLAK: Folder Raja terisolasi mutlak dari pemindaian.', 'galat');
-          return;
-        }
-        perintahTertunda = { perintah: 'JALANKAN_SCAN_FOLDER', idFolderTarget: idFolder };
-        document.getElementById('deskripsiAksiKeamanan').textContent = 'Setujui pemindaian aman pada ID Folder: ' + idFolder;
-      } else if (jenisPerintah === 'UBAH_STATUS_BOT') {
-        perintahTertunda = { perintah: 'UBAH_STATUS_BOT', kodeBot: kodeBot, statusBaru: statusBaru };
-        document.getElementById('deskripsiAksiKeamanan').textContent = 'Ubah status ' + kodeBot + ' menjadi ' + statusBaru + '?';
-      }
-
+    function ubahStatusBot(kodeBot, statusBaru) {
+      perintahTertunda = { perintah: 'UBAH_STATUS_BOT', kodeBot, statusBaru };
+      document.getElementById('deskripsiAksiKeamanan').textContent = `Ubah status ${kodeBot} menjadi ${statusBaru}?`;
       document.getElementById('inputPinElit').value = '';
       document.getElementById('modalKeamanan').classList.remove('hidden');
     }
@@ -370,80 +225,73 @@
     }
 
     async function konfirmasiPerintahTertunda() {
-      const pin = document.getElementById('inputPinElit').value.trim();
-      if (pin !== PIN_DEFAULT_ELIT) {
-        tampilkanPesan('PIN Otorisasi Elit Global salah.', 'galat');
-        return;
+      if (document.getElementById('inputPinElit').value.trim() !== PIN_DEFAULT_ELIT) {
+        return tampilkanPesan('PIN Otorisasi salah.', 'galat');
       }
-
       const payload = { ...perintahTertunda };
       tutupModalKeamanan();
-      await kirimPerintahKeServer(payload);
-    }
 
-    async function kirimPerintahKeServer(payload) {
       const urlApi = localStorage.getItem(KUNCI_URL_API);
-      if (!urlApi) {
-        bukaModalPengaturan();
-        return;
-      }
-
-      if (!navigator.onLine) {
-        simpanKeAntreanLuring(payload);
-        tampilkanPesan('Sinyal terputus. Perintah disimpan di antrean luring.', 'galat');
-        return;
-      }
+      if (!urlApi) return bukaModalPengaturan();
 
       try {
-        tampilkanPesan('Mengirim perintah ke sistem...');
-        const respon = await fetch(urlApi, {
+        tampilkanPesan('Memproses perintah...');
+        const res = await fetch(urlApi, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(payload)
         });
-        const hasil = await respon.json();
+        const hasil = await res.json();
         if (hasil.status === 'BERHASIL') {
-          tampilkanPesan(hasil.pesan || 'Perintah berhasil dieksekusi.');
+          tampilkanPesan(hasil.pesan || 'Eksekusi berhasil.');
+          if (payload.perintah === 'JALANKAN_SCANING_BOX') {
+            document.getElementById('kartuHasilTerakhir').classList.remove('hidden');
+            document.getElementById('teksHasilTerakhir').textContent = hasil.pesan;
+          }
           muatDataDariServer();
         } else {
-          tampilkanPesan(hasil.pesan || 'Eksekusi gagal.', 'galat');
+          tampilkanPesan(hasil.pesan || 'Gagal dieksekusi.', 'galat');
         }
-      } catch (err) {
-        simpanKeAntreanLuring(payload);
-        tampilkanPesan('Koneksi terganggu. Perintah masuk antrean luring.', 'galat');
+      } catch (e) {
+        tampilkanPesan('Gagal terhubung ke server Apps Script.', 'galat');
       }
     }
 
-    // Manajemen Antrean Luring (Offline-Sync)
-    function simpanKeAntreanLuring(payload) {
-      const antrean = JSON.parse(localStorage.getItem(KUNCI_ANTREAN_LURING) || '[]');
-      antrean.push(payload);
-      localStorage.setItem(KUNCI_ANTREAN_LURING, JSON.stringify(antrean));
-      perbaruiTampilanAntrean();
-    }
+    async function muatDataDariServer() {
+      const urlApi = localStorage.getItem(KUNCI_URL_API);
+      if (!urlApi) return;
+      try {
+        const res = await fetch(urlApi);
+        const data = await res.json();
+        if (data.status !== 'OK') return;
 
-    function perbaruiTampilanAntrean() {
-      const antrean = JSON.parse(localStorage.getItem(KUNCI_ANTREAN_LURING) || '[]');
-      const kotak = document.getElementById('kotakAntreanLuring');
-      if (antrean.length > 0) {
-        kotak.classList.remove('hidden');
-        document.getElementById('jumlahAntreanTeks').textContent = antrean.length + ' perintah menunggu sinyal';
-      } else {
-        kotak.classList.add('hidden');
-      }
-    }
+        const wadahBot = document.getElementById('wadahKartuBot');
+        wadahBot.innerHTML = (data.daftarBot || []).map(bot => {
+          const aktif = String(bot.status).toUpperCase() === 'AKTIF';
+          return `
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2">
+              <div class="flex justify-between items-center">
+                <h3 class="text-sm font-bold text-white">${bot.nama}</h3>
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${aktif ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${bot.status}</span>
+              </div>
+              <button onclick="ubahStatusBot('${bot.kode}', '${aktif ? 'JEDA' : 'AKTIF'}')" class="w-full zona-ibu-jari rounded-xl text-xs font-bold ${aktif ? 'bg-slate-800 text-rose-300' : 'bg-emerald-500 text-slate-950'}">
+                ${aktif ? 'Jeda Bot' : 'Aktifkan Bot'}
+              </button>
+            </div>
+          `;
+        }).join('');
 
-    async function sinkronkanAntreanLuring() {
-      if (!navigator.onLine) return;
-      const antrean = JSON.parse(localStorage.getItem(KUNCI_ANTREAN_LURING) || '[]');
-      if (antrean.length === 0) return;
-
-      localStorage.removeItem(KUNCI_ANTREAN_LURING);
-      perbaruiTampilanAntrean();
-
-      for (const item of antrean) {
-        await kirimPerintahKeServer(item);
-      }
+        const wadahLog = document.getElementById('wadahLogBot');
+        wadahLog.innerHTML = (data.logTerbaru || []).map(log => `
+          <div class="bg-slate-900 border border-slate-800 rounded-xl p-3 text-xs space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="font-bold text-cyan-300">${log.bot}</span>
+              <span class="text-slate-500">${log.waktu}</span>
+            </div>
+            <p class="text-slate-200">${log.pesan}</p>
+          </div>
+        `).join('');
+      } catch (e) {}
     }
   </script>
 </body>
